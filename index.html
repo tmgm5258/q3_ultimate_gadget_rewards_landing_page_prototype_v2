@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMGM Ultimate Gadget Rewards — Q3 2026 | Trade More. Choose Bigger Rewards.</title>
+<meta name="description" content="Complete the required net deposits and trading volume between 1 July and 30 September 2026 to unlock premium gadget rewards. T&Cs apply.">
+
+<!-- ============================================================
+  TMGM ULTIMATE GADGET REWARDS — Q3 2026 · BLACK EDITION
+  Single-file landing page (HTML + CSS + JS). No build step.
+
+  IMAGE SLOT CHECKLIST — drop a src into each <img data-slot="…">
+  and the placeholder label hides itself automatically:
+  ┌──────────────────────────┬───────────┬───────────────────────────────┐
+  │ data-slot                │ size      │ content                       │
+  ├──────────────────────────┼───────────┼───────────────────────────────┤
+  │ hero                     │ 1200×900  │ Premium Apple showcase, dark  │
+  │ tier-1-watch             │ 480×360   │ Apple Watch 42mm (Cellular)   │
+  │ tier-2-ipad              │ 480×360   │ iPad Air 11" 256GB (Wi-Fi)    │
+  │ tier-3-iphone            │ 480×360   │ iPhone 17 512GB               │
+  │ tier-4-iphone-pro-max    │ 480×360   │ iPhone 17 Pro Max 512GB       │
+  │ tier-5-macbook           │ 560×420   │ MacBook Pro 14" M5 Pro        │
+  │ gadget-lineup            │ 1600×600  │ Full reward lineup banner     │
+  └──────────────────────────┴───────────┴───────────────────────────────┘
+  LINKS: all "Open Account" + "Join Promotion" buttons point to the CRM
+  registration URL and open in a new tab. Still pending (marked inline):
+  footer legal documents and social-profile URLs.
+============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================
+   1. DESIGN TOKENS — black base + TMGM CI palette
+   Black canvas blended with Dark Blue #000B50 for surfaces;
+   Light/Bright Blue for borders, hovers & CTAs (locked treatments);
+   Red #DF1737 + Green #00D930 reserved for live/cash accents.
+================================================================ */
+:root{
+  --black:      #050609;   /* page canvas                            */
+  --black-2:    #07090F;   /* alternating band                       */
+  --navy:       #000B50;   /* CI dark blue — blended into surfaces   */
+  --mid:        #2C5FAD;   /* CI mid blue — structural lines, grid   */
+  --accent:     #00B3EB;   /* CI light blue — primary accent / CTA   */
+  --bright:     #22FFFF;   /* CI bright blue — glow, hover, top tier */
+  --red:        #DF1737;   /* CI logo red — live markers only        */
+  --green:      #00D930;   /* CI logo green — cash / success only    */
+
+  --surface:    #0A0E20;   /* black × navy blend                     */
+  --surface-2:  #0D1228;
+  --ink:        #FFFFFF;
+  --body-text:  #AEB7D3;
+  --muted:      #7E88AC;
+  --faint:      #5A6486;
+
+  --line:       rgba(0,179,235,.16);
+  --line-soft:  rgba(174,183,211,.10);
+
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+
+  --radius:18px; --radius-sm:13px;
+  --shadow:0 24px 60px rgba(0,0,0,.55);
+  --container:1180px;
+  --node:52px;             /* level-select node size                 */
+}
+
+/* ================================================================
+   2. RESET + BASE
+================================================================ */
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+body{
+  background:var(--black);
+  color:var(--body-text);
+  font:400 16px/1.65 var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{ max-width:100%; display:block; }
+a{ color:var(--accent); text-decoration:none; transition:color .2s; }
+a:hover{ color:var(--bright); }
+button{ font-family:inherit; }
+:focus-visible{ outline:2px solid var(--bright); outline-offset:3px; border-radius:4px; }
+::selection{ background:var(--accent); color:var(--navy); }
+
+.skip-link{
+  position:absolute; left:-9999px; top:0; z-index:200;
+  background:var(--accent); color:var(--navy); font-weight:700;
+  padding:10px 18px; border-radius:0 0 10px 0;
+}
+.skip-link:focus{ left:0; }
+
+.container{ width:100%; max-width:var(--container); margin-inline:auto; padding-inline:28px; }
+.section-pad{ padding:96px 0; }
+
+.eyebrow{
+  font:700 12px/1 var(--font-display);
+  letter-spacing:.22em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:16px;
+}
+.h2{
+  font:600 clamp(30px,4vw,46px)/1.12 var(--font-display);
+  color:var(--ink); letter-spacing:-.01em;
+}
+.section-sub{ margin-top:14px; font-size:16.5px; color:var(--muted); max-width:640px; }
+.section-head.center{ text-align:center; }
+.section-head.center .section-sub{ margin-inline:auto; }
+.grad-text{
+  background:linear-gradient(92deg,var(--accent),var(--bright));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+/* ================================================================
+   3. BUTTONS — locked CI treatments
+================================================================ */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  font:700 15px/1 var(--font-body);
+  border-radius:999px; cursor:pointer; border:0;
+  padding:15px 30px; white-space:nowrap;
+  transition:background .22s, color .22s, box-shadow .22s, border-color .22s, translate .22s;
+}
+.btn-lg{ padding:18px 38px; font-size:16px; }
+.btn-sm{ padding:11px 22px; font-size:14px; }
+.btn-primary{ background:var(--accent); color:var(--navy); }
+.btn-primary:hover{
+  background:var(--bright); color:var(--navy);
+  box-shadow:0 0 28px rgba(34,255,255,.45);
+  translate:0 -1px;
+}
+.btn-ghost{
+  background:transparent; color:var(--accent);
+  box-shadow:inset 0 0 0 1.5px var(--accent);
+}
+.btn-ghost:hover{
+  background:var(--accent); color:var(--navy);
+  box-shadow:inset 0 0 0 1.5px var(--accent), 0 0 24px rgba(0,179,235,.35);
+}
+@media (prefers-reduced-motion:reduce){ .btn{ transition:none; } .btn-primary:hover{ translate:none; } }
+
+/* ================================================================
+   4. STICKY HEADER
+================================================================ */
+.site-header{
+  position:sticky; top:0; z-index:100;
+  background:rgba(5,6,9,.74);
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line-soft);
+  transition:background .3s;
+}
+.site-header.scrolled{ background:rgba(5,6,9,.92); }
+.header-inner{
+  display:flex; align-items:center; gap:26px;
+  padding:18px 0; transition:padding .3s;
+}
+.site-header.scrolled .header-inner{ padding:11px 0; }
+.brand{ display:inline-flex; align-items:center; flex:none; }
+.logo-img{ height:30px; width:auto; transition:height .3s; }
+.site-header.scrolled .logo-img{ height:26px; }
+
+.nav-links{ display:flex; gap:30px; list-style:none; margin-left:14px; }
+.nav-links a{ font:600 14.5px var(--font-body); color:var(--body-text); }
+.nav-links a:hover{ color:var(--bright); }
+.header-inner .btn-primary{ margin-left:auto; }
+
+/* language selector */
+.lang{ position:relative; margin-left:auto; }
+.lang + .btn-primary{ margin-left:0; }
+.lang-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  background:transparent; border:1px solid var(--line-soft);
+  color:var(--body-text); font:600 13.5px var(--font-body);
+  padding:9px 14px; border-radius:999px; cursor:pointer;
+  transition:border-color .2s, color .2s;
+}
+.lang-btn:hover{ border-color:var(--accent); color:var(--ink); }
+.lang-btn .chev{ transition:transform .25s; }
+.lang.open .lang-btn .chev{ transform:rotate(180deg); }
+.lang-menu{
+  position:absolute; right:0; top:calc(100% + 10px); min-width:190px;
+  background:var(--surface); border:1px solid var(--line);
+  border-radius:14px; padding:7px; list-style:none;
+  box-shadow:var(--shadow);
+  opacity:0; visibility:hidden; translate:0 -6px;
+  transition:opacity .22s, visibility .22s, translate .22s;
+  z-index:60;
+}
+.lang.open .lang-menu{ opacity:1; visibility:visible; translate:0 0; }
+.lang-menu button{
+  width:100%; text-align:left; background:none; border:0; cursor:pointer;
+  color:var(--body-text); font:500 14px var(--font-body);
+  padding:10px 13px; border-radius:9px;
+  transition:background .15s, color .15s;
+}
+.lang-menu button:hover{ background:rgba(0,179,235,.10); color:var(--ink); }
+.lang-menu button[aria-selected="true"]{ color:var(--bright); font-weight:600; }
+
+/* ================================================================
+   5. HERO — black canvas, navy/cyan atmosphere
+================================================================ */
+.hero{ position:relative; overflow:hidden; padding:104px 0 88px; }
+.hero::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(880px 560px at 78% 12%, rgba(0,179,235,.16), transparent 62%),
+    radial-gradient(760px 560px at 8% 92%, rgba(0,11,80,.65), transparent 66%),
+    radial-gradient(420px 300px at 92% 78%, rgba(34,255,255,.07), transparent 70%);
+}
+.hero::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(44,95,173,.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44,95,173,.09) 1px, transparent 1px);
+  background-size:54px 54px;
+  -webkit-mask-image:radial-gradient(78% 70% at 60% 30%, #000 30%, transparent 78%);
+  mask-image:radial-gradient(78% 70% at 60% 30%, #000 30%, transparent 78%);
+}
+.hero-grid{
+  position:relative; z-index:1;
+  display:grid; grid-template-columns:1.05fr .95fr;
+  gap:56px; align-items:center;
+}
+.hero .eyebrow{ margin-bottom:20px; }
+.hero-badge{
+  display:inline-flex; align-items:center; gap:10px;
+  border:1px solid var(--line); border-radius:999px;
+  background:rgba(0,11,80,.28);
+  font:600 13px var(--font-body); color:var(--body-text);
+  padding:9px 16px; margin-bottom:26px;
+}
+.hero-badge .dot{
+  width:8px; height:8px; border-radius:50%; background:var(--red); flex:none;
+  box-shadow:0 0 0 0 rgba(223,23,55,.55);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{ box-shadow:0 0 0 0 rgba(223,23,55,.55); }
+  70%{ box-shadow:0 0 0 9px rgba(223,23,55,0); }
+  100%{ box-shadow:0 0 0 0 rgba(223,23,55,0); }
+}
+h1{
+  font:700 clamp(40px,5.6vw,70px)/1.06 var(--font-display);
+  color:var(--ink); letter-spacing:-.018em;
+}
+.hero-sub{ margin-top:22px; font-size:18px; color:var(--muted); max-width:520px; }
+.hero-ctas{ display:flex; flex-wrap:wrap; gap:16px; margin-top:36px; }
+.hero-note{ margin-top:20px; font-size:12.5px; color:var(--faint); }
+
+.hero-visual{ position:relative; }
+.hero-frame{
+  position:relative; border-radius:24px; padding:12px;
+  background:linear-gradient(165deg, rgba(0,11,80,.55), rgba(5,6,9,.35));
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.float-chip{
+  position:absolute; z-index:2;
+  display:flex; align-items:center; gap:11px;
+  background:rgba(7,10,24,.92);
+  border:1px solid var(--line);
+  border-radius:14px; padding:11px 15px;
+  font:600 13.5px/1.3 var(--font-body); color:var(--ink);
+  box-shadow:0 14px 36px rgba(0,0,0,.5);
+}
+.float-chip small{ display:block; font-weight:500; font-size:11.5px; color:var(--muted); margin-top:2px; }
+.chip-ico{
+  width:34px; height:34px; flex:none; border-radius:10px;
+  display:grid; place-items:center;
+  background:rgba(0,179,235,.10); color:var(--accent);
+  border:1px solid rgba(0,179,235,.28);
+}
+.chip-tiers{ top:-20px; left:-14px; animation:floaty 6s ease-in-out infinite; }
+.chip-redeem{ bottom:-18px; right:-10px; animation:floaty 7s ease-in-out infinite reverse; }
+@keyframes floaty{ 0%,100%{ translate:0 0; } 50%{ translate:0 -9px; } }
+@media (prefers-reduced-motion:reduce){
+  .chip-tiers,.chip-redeem{ animation:none; }
+  .hero-badge .dot{ animation:none; }
+}
+
+/* ================================================================
+   6. IMAGE SLOT — placeholder system (label hides when src set)
+================================================================ */
+.img-slot{
+  position:relative; overflow:hidden; border-radius:14px;
+  background:
+    radial-gradient(70% 90% at 50% 10%, rgba(0,179,235,.08), transparent 60%),
+    linear-gradient(165deg, rgba(0,11,80,.50), rgba(5,6,9,.30));
+  border:1px dashed rgba(0,179,235,.30);
+}
+.img-slot.ratio-43{ aspect-ratio:4/3; }
+.img-slot.ratio-wide{ aspect-ratio:8/3; }
+.img-slot img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; }
+.slot-label{
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:7px;
+  text-align:center; padding:18px; color:var(--accent);
+}
+.slot-name{ font:600 13px var(--font-display); letter-spacing:.12em; text-transform:uppercase; }
+.slot-desc{ font:500 12px var(--font-body); color:var(--faint); }
+.img-slot.has-img{ border-style:solid; border-color:var(--line); }
+.img-slot.has-img img{ opacity:1; }
+.img-slot.has-img .slot-label{ display:none; }
+
+/* ================================================================
+   7. MARKETS / TRUST STRIP
+================================================================ */
+.markets-strip{
+  background:var(--black-2);
+  border-block:1px solid var(--line-soft);
+  padding:18px 0;
+}
+.markets-inner{
+  display:flex; flex-wrap:wrap; align-items:center;
+  justify-content:space-between; gap:14px 28px;
+}
+.markets-list{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 0; font-size:14px; }
+.markets-list .lbl{
+  font:600 11px var(--font-body); letter-spacing:.1em; text-transform:uppercase;
+  color:var(--faint); margin-right:14px;
+}
+.markets-list span:not(.lbl){ color:var(--body-text); font-weight:500; }
+.markets-list span:not(.lbl):not(:last-child)::after{ content:"·"; color:var(--accent); margin:0 10px; }
+.reg-chip{
+  display:inline-flex; align-items:center; gap:9px;
+  font:500 12.5px var(--font-body); color:var(--muted);
+}
+.reg-chip svg{ color:var(--green); flex:none; }
+
+/* ================================================================
+   8. REWARD SHOWCASE — gamified level select, one tier on stage
+================================================================ */
+#rewards{ position:relative; }
+#rewards::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(900px 480px at 50% 0%, rgba(0,11,80,.45), transparent 70%);
+}
+#rewards > .container{ position:relative; z-index:1; }
+
+/* — level track — */
+.levels-wrap{ max-width:900px; margin:50px auto 0; }
+.levels{ position:relative; display:flex; }
+.lv-line{
+  position:absolute; left:10%; right:10%; top:calc(var(--node)/2);
+  height:2px; background:rgba(174,183,211,.13); z-index:0;
+}
+.lv-line i{
+  position:absolute; left:0; top:0; bottom:0; width:0%;
+  background:linear-gradient(90deg, var(--accent), var(--bright));
+  box-shadow:0 0 14px rgba(0,179,235,.55);
+  transition:width .5s cubic-bezier(.3,.8,.3,1);
+}
+.lv{
+  flex:1; position:relative; z-index:1;
+  display:flex; flex-direction:column; align-items:center; gap:11px;
+  background:none; border:0; cursor:pointer; padding:0 4px;
+}
+.lv-node{
+  width:var(--node); height:var(--node); border-radius:50%;
+  display:grid; place-items:center;
+  font:700 18px var(--font-display); color:var(--muted);
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  transition:border-color .25s, color .25s, background .25s, box-shadow .25s;
+}
+.lv:hover .lv-node{ border-color:var(--accent); color:var(--ink); }
+.lv[aria-selected="true"] .lv-node{
+  background:var(--accent); color:var(--navy); border-color:transparent;
+  box-shadow:0 0 26px rgba(0,179,235,.55);
+}
+.lv-top .lv-node{ border-color:rgba(34,255,255,.45); }
+.lv-top[aria-selected="true"] .lv-node{
+  background:var(--bright); color:var(--navy);
+  box-shadow:0 0 32px rgba(34,255,255,.65);
+}
+.lv-tier{ font:600 13px var(--font-body); color:var(--body-text); }
+.lv-dep{ font:500 11.5px var(--font-body); color:var(--faint); letter-spacing:.03em; margin-top:-7px; }
+.lv[aria-selected="true"] .lv-tier{ color:var(--ink); }
+.lv[aria-selected="true"] .lv-dep{ color:var(--accent); }
+.lv-top[aria-selected="true"] .lv-dep{ color:var(--bright); }
+
+/* — stage — */
+.stage{ max-width:1040px; margin:38px auto 0; }
+.stage-frame{
+  position:relative;
+  background:linear-gradient(168deg, rgba(0,11,80,.42), rgba(5,6,9,.55));
+  border:1px solid var(--line);
+  border-radius:24px; padding:30px 34px 34px;
+  box-shadow:var(--shadow);
+  transition:border-color .35s, box-shadow .35s;
+}
+.stage-frame.is-top{
+  border-color:rgba(34,255,255,.55);
+  box-shadow:0 0 0 1px rgba(34,255,255,.22), 0 0 44px rgba(34,255,255,.13), var(--shadow);
+}
+.stage-head{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px; margin-bottom:24px;
+}
+.stage-level{
+  font:700 12px var(--font-display); letter-spacing:.2em; text-transform:uppercase;
+  color:var(--accent);
+}
+.stage-frame.is-top .stage-level{ color:var(--bright); }
+.stage-arrows{ display:flex; gap:10px; }
+.arrow{
+  width:42px; height:42px; border-radius:50%; cursor:pointer;
+  display:grid; place-items:center;
+  background:transparent; color:var(--accent);
+  border:1.5px solid var(--line);
+  transition:border-color .2s, color .2s, box-shadow .2s;
+}
+.arrow:hover:not(:disabled){
+  border-color:var(--bright); color:var(--bright);
+  box-shadow:0 0 18px rgba(34,255,255,.30);
+}
+.arrow:disabled{ opacity:.32; cursor:default; }
+
+.panel{ display:none; }
+.panel.active{
+  display:grid; grid-template-columns:1.02fr 1fr;
+  gap:38px; align-items:center;
+  animation:panelIn .45s cubic-bezier(.22,.8,.3,1);
+}
+@keyframes panelIn{ from{ opacity:0; translate:0 14px; } }
+@media (prefers-reduced-motion:reduce){ .panel.active{ animation:none; } }
+
+.panel-media .img-slot{ border-radius:16px; }
+.p-tags{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:16px; }
+.p-tier{
+  font:700 12px var(--font-display); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--accent); background:rgba(0,179,235,.08);
+  border:1px solid rgba(0,179,235,.35);
+  padding:7px 13px; border-radius:999px;
+}
+.p-topbadge{
+  display:inline-flex; align-items:center; gap:7px;
+  font:700 12px var(--font-display); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--bright); background:rgba(34,255,255,.08);
+  border:1px solid rgba(34,255,255,.45);
+  padding:7px 13px; border-radius:999px;
+}
+.p-name{
+  font:600 clamp(26px,3vw,38px)/1.12 var(--font-display);
+  color:var(--ink); letter-spacing:-.01em;
+}
+.p-name small{
+  display:block; font:500 14.5px var(--font-body);
+  color:var(--muted); margin-top:7px; letter-spacing:.02em;
+}
+.p-stats{ display:grid; grid-template-columns:1fr 1fr; gap:13px; margin:24px 0 20px; }
+.stat{
+  background:rgba(5,6,9,.5);
+  border:1px solid var(--line-soft);
+  border-radius:var(--radius-sm); padding:15px 17px;
+}
+.stat strong{
+  display:block; font:700 22px var(--font-display); color:var(--ink);
+  letter-spacing:-.01em;
+}
+.stat span{
+  font:600 11px var(--font-body); letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted);
+}
+.p-note{ margin-top:16px; font-size:12.5px; color:var(--faint); }
+
+.stage-foot{
+  text-align:center; max-width:680px; margin:30px auto 0;
+  font-size:14.5px; color:var(--muted);
+}
+.stage-foot strong{ color:var(--body-text); }
+
+/* ================================================================
+   9. HOW TO PARTICIPATE — date chips, tabs, step cards
+================================================================ */
+#how{ background:var(--black-2); border-block:1px solid var(--line-soft); position:relative; overflow:hidden; }
+#how::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(760px 420px at 50% 0%, rgba(0,179,235,.07), transparent 62%);
+}
+#how > .container{ position:relative; z-index:1; }
+
+/* slim date strip */
+.date-chips{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:32px auto 40px; max-width:880px; }
+.date-chip{
+  display:inline-flex; align-items:center; gap:12px;
+  background:rgba(0,11,80,.30); border:1px solid var(--line);
+  border-radius:14px; padding:12px 20px;
+}
+.date-chip > svg{ color:var(--accent); flex:none; }
+.dc-txt{ display:flex; flex-direction:column; line-height:1.25; text-align:left; }
+.dc-lbl{ font:600 10px var(--font-body); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+.dc-val{ font:600 13.5px var(--font-body); color:var(--ink); }
+
+/* centered pill tabs */
+.tabs-row{ display:flex; justify-content:center; }
+.pill-tabs{
+  display:inline-flex; gap:4px; padding:5px; max-width:100%;
+  background:var(--surface); border:1px solid var(--line-soft); border-radius:999px;
+}
+.ptab{
+  display:inline-flex; align-items:center; gap:9px; white-space:nowrap;
+  border:0; background:transparent; cursor:pointer;
+  font:600 14px var(--font-body); color:var(--muted);
+  padding:11px 24px; border-radius:999px;
+  transition:background .22s, color .22s;
+}
+.ptab:hover{ color:var(--ink); }
+.ptab .cnt{
+  font:700 11px var(--font-display);
+  border:1px solid var(--line); border-radius:999px; padding:2px 8px; color:var(--accent);
+}
+.ptab[aria-selected="true"]{ background:var(--accent); color:var(--navy); }
+.ptab[aria-selected="true"] .cnt{ border-color:rgba(0,11,80,.45); color:var(--navy); }
+
+/* step cards */
+.steps-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(196px, 1fr)); gap:16px; margin-top:34px; }
+.step-card{
+  position:relative;
+  background:linear-gradient(168deg, rgba(0,11,80,.34), rgba(5,6,9,.42));
+  border:1px solid var(--line-soft); border-radius:18px;
+  padding:24px 22px 26px; display:flex; flex-direction:column; gap:13px;
+  transition:border-color .25s, translate .25s, box-shadow .25s;
+}
+.step-card:hover{ border-color:var(--line); translate:0 -4px; box-shadow:0 18px 40px rgba(0,0,0,.42); }
+.sc-top{ display:flex; align-items:center; justify-content:space-between; }
+.sc-ico{
+  width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+  background:rgba(0,179,235,.10); color:var(--accent); border:1px solid rgba(0,179,235,.26);
+}
+.sc-num{ font:700 12px var(--font-display); letter-spacing:.16em; color:var(--faint); }
+.step-card h3{ font:600 17px var(--font-display); color:var(--ink); line-height:1.25; }
+.step-card p{ font-size:13.5px; color:var(--muted); line-height:1.55; }
+.step-card.is-final{ border-color:rgba(0,217,48,.32); }
+.step-card.is-final .sc-ico{ background:rgba(0,217,48,.10); color:var(--green); border-color:rgba(0,217,48,.30); }
+@media (prefers-reduced-motion:reduce){ .step-card{ transition:none; } }
+
+/* CTA foot */
+.how-foot{ display:flex; flex-direction:column; align-items:center; gap:14px; margin-top:40px; text-align:center; }
+.how-foot .secure{ font-size:12.5px; color:var(--faint); display:inline-flex; align-items:center; gap:7px; }
+.how-foot .secure svg{ color:var(--green); flex:none; }
+.how-foot .terms{ font-size:12px; color:var(--faint); }
+
+/* ================================================================
+   10. FAQ
+================================================================ */
+.faq-list{ max-width:840px; margin:46px auto 0; display:grid; gap:13px; }
+.faq-item{
+  background:var(--surface);
+  border:1px solid var(--line-soft);
+  border-radius:16px; overflow:hidden;
+  transition:border-color .25s, box-shadow .25s;
+}
+.faq-item:hover{ border-color:var(--line); }
+.faq-item.open{ border-color:rgba(0,179,235,.5); box-shadow:0 14px 36px rgba(0,0,0,.4); }
+.faq-q{
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:18px;
+  background:none; border:0; cursor:pointer; text-align:left;
+  font:600 16.5px var(--font-display); color:var(--ink);
+  padding:21px 24px;
+  transition:color .2s;
+}
+.faq-q:hover{ color:var(--bright); }
+.faq-q .chev{
+  width:28px; height:28px; flex:none; border-radius:50%;
+  display:grid; place-items:center;
+  border:1px solid var(--line); color:var(--accent);
+  transition:transform .3s, background .3s, color .3s;
+}
+.faq-item.open .chev{ transform:rotate(180deg); background:var(--accent); color:var(--navy); border-color:transparent; }
+.faq-a{
+  display:grid; grid-template-rows:0fr;
+  transition:grid-template-rows .35s ease;
+}
+.faq-item.open .faq-a{ grid-template-rows:1fr; }
+.faq-a-inner{
+  overflow:hidden; visibility:hidden;
+  transition:visibility 0s .35s;
+}
+.faq-item.open .faq-a-inner{ visibility:visible; transition:visibility 0s; }
+.faq-a p{ padding:0 24px 22px; font-size:15px; color:var(--muted); max-width:700px; }
+@media (prefers-reduced-motion:reduce){ .faq-a{ transition:none; } }
+
+/* ================================================================
+   11. CLOSING CTA BAND
+================================================================ */
+.join-band{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(120% 170% at 50% -10%, rgba(0,179,235,.17), transparent 58%),
+    linear-gradient(180deg, var(--surface-2), #06070F);
+  border:1px solid var(--line);
+  border-radius:28px;
+  box-shadow:var(--shadow);
+}
+.join-inner{ padding:54px clamp(24px,6vw,72px) 60px; text-align:center; }
+.join-inner .img-slot{ max-width:880px; margin:0 auto 42px; }
+.join-inner h2{
+  font:600 clamp(30px,4vw,46px)/1.1 var(--font-display);
+  color:var(--ink); letter-spacing:-.01em;
+}
+.join-inner .lead{
+  margin:18px auto 32px; max-width:620px;
+  font-size:16.5px; color:var(--muted);
+}
+.join-meta{ margin-top:20px; font-size:12.5px; color:var(--faint); }
+
+/* ================================================================
+   12. FOOTER + LEGAL
+================================================================ */
+.site-footer{ background:#04050B; border-top:1px solid var(--line-soft); }
+.footer-grid{
+  display:grid; grid-template-columns:1.3fr .8fr .9fr .8fr;
+  gap:44px; padding:64px 0 48px;
+}
+.footer-brand .logo-img{ height:34px; }
+.footer-brand p{ margin:18px 0 20px; font-size:14px; color:var(--muted); max-width:280px; }
+.footer-contact{ display:grid; gap:9px; font-size:14px; }
+.footer-contact a{ color:var(--body-text); display:inline-flex; gap:9px; align-items:center; }
+.footer-contact a:hover{ color:var(--bright); }
+.footer-contact svg{ color:var(--accent); flex:none; }
+.foot-h{
+  font:700 12px var(--font-display); letter-spacing:.18em; text-transform:uppercase;
+  color:var(--ink); margin-bottom:18px;
+}
+.foot-links{ list-style:none; display:grid; gap:11px; font-size:14px; }
+.foot-links a{ color:var(--muted); }
+.foot-links a:hover{ color:var(--bright); }
+.socials{ display:flex; flex-wrap:wrap; gap:10px; }
+.socials a{
+  width:38px; height:38px; border-radius:50%;
+  display:grid; place-items:center;
+  border:1px solid var(--line-soft); color:var(--muted);
+  transition:border-color .2s, color .2s, box-shadow .2s;
+}
+.socials a:hover{
+  border-color:var(--bright); color:var(--bright);
+  box-shadow:0 0 16px rgba(34,255,255,.25);
+}
+.legal{
+  border-top:1px solid var(--line-soft);
+  padding:36px 0 44px; font-size:12.5px; line-height:1.7; color:var(--faint);
+}
+.legal h3{
+  font:700 11.5px var(--font-display); letter-spacing:.16em; text-transform:uppercase;
+  color:var(--muted); margin:20px 0 8px;
+}
+.legal h3:first-child{ margin-top:0; }
+.legal p{ max-width:980px; }
+.legal .copyright{ margin-top:24px; color:#4A5374; }
+
+/* ================================================================
+   13. SCROLL REVEAL
+================================================================ */
+.reveal{
+  opacity:0; translate:0 24px;
+  transition:opacity .7s ease var(--d,0s), translate .7s ease var(--d,0s);
+}
+.reveal.in{ opacity:1; translate:0 0; }
+@media (prefers-reduced-motion:reduce){
+  .reveal{ opacity:1; translate:none; transition:none; }
+}
+
+/* ================================================================
+   14. RESPONSIVE
+================================================================ */
+@media (max-width:1020px){
+  .hero-grid{ grid-template-columns:1fr; gap:64px; }
+  .hero-sub{ max-width:100%; }
+  .hero-visual{ max-width:620px; }
+  .panel.active{ grid-template-columns:1fr; gap:28px; }
+  .panel-media{ max-width:520px; }
+}
+@media (max-width:900px){
+  .nav-links{ display:none; }
+}
+@media (max-width:760px){
+  :root{ --node:44px; }
+  .section-pad{ padding:72px 0; }
+  .hero{ padding:76px 0 70px; }
+  .lv-node{ font-size:16px; }
+  .lv-dep{ display:none; }
+  .lv-tier{ font-size:11.5px; }
+  .markets-inner{ justify-content:center; text-align:center; }
+  .footer-grid{ grid-template-columns:1fr 1fr; gap:36px; padding:52px 0 40px; }
+}
+@media (max-width:560px){
+  .container{ padding-inline:20px; }
+  .hero-ctas .btn{ width:100%; }
+  .chip-tiers{ left:-6px; top:-16px; }
+  .chip-redeem{ right:-4px; bottom:-14px; }
+  .float-chip{ padding:9px 12px; font-size:12.5px; }
+  .stage-frame{ padding:20px 18px 24px; }
+  .p-stats{ grid-template-columns:1fr; }
+  .pill-tabs{ width:100%; }
+  .ptab{ flex:1; justify-content:center; padding:11px 10px; font-size:13px; }
+  .ptab .cnt{ display:none; }
+  .footer-grid{ grid-template-columns:1fr; }
+  .header-inner{ gap:14px; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ========================== HEADER ========================== -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="TMGM — Trade The World">
+      <img class="logo-img" src="https://raw.githubusercontent.com/tmgm5258/raya_giveaway_promotion_malaysia_new_clients_lucky_draw/f22fd4df21954ebed6c4b1ebfceb4e539f79e616/download%20(1).png" alt="TMGM — Trade The World" width="2000" height="510">
+    </a>
+
+    <nav aria-label="Page sections">
+      <ul class="nav-links">
+        <li><a href="#rewards">Rewards</a></li>
+        <li><a href="#how">How to participate</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="lang" id="lang">
+      <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21M12 3c-2.6 2.6-3.9 5.7-3.9 9s1.3 6.4 3.9 9"/></svg>
+        <span id="langLabel">EN</span>
+        <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <ul class="lang-menu" role="listbox" aria-label="Select language" id="langMenu">
+        <li><button role="option" aria-selected="true"  data-code="EN">English</button></li>
+        <li><button role="option" aria-selected="false" data-code="TH">ไทย</button></li>
+        <li><button role="option" aria-selected="false" data-code="VI">Tiếng Việt</button></li>
+        <li><button role="option" aria-selected="false" data-code="ID">Bahasa Indonesia</button></li>
+        <li><button role="option" aria-selected="false" data-code="KO">한국어</button></li>
+      </ul>
+    </div>
+
+    <a class="btn btn-primary btn-sm" href="https://portal.tmgm-asia.com/register?language=en" target="_blank" rel="noopener">Join Promotion</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">TMGM Ultimate Gadget Rewards · Q3 2026</p>
+
+      <div class="hero-badge">
+        <span class="dot" aria-hidden="true"></span>
+        Promotion period: 1 July – 30 September 2026
+      </div>
+
+      <h1 id="heroTitle">Trade More.<br>Choose <span class="grad-text">Bigger Rewards.</span></h1>
+
+      <p class="hero-sub">Complete the required net deposits and trading volume to unlock premium gadget rewards.</p>
+
+      <div class="hero-ctas">
+        <a class="btn btn-primary btn-lg" href="https://portal.tmgm-asia.com/register?language=en" target="_blank" rel="noopener">Join Promotion</a>
+        <a class="btn btn-ghost btn-lg" href="#rewards">
+          View Rewards
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+        </a>
+      </div>
+
+      <p class="hero-note">*Terms &amp; Conditions Apply</p>
+    </div>
+
+    <div class="hero-visual reveal" style="--d:.15s">
+      <div class="float-chip chip-tiers">
+        <span class="chip-ico" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20h4v-6H4zM10 20h4V9h-4zM16 20h4V4h-4z"/></svg>
+        </span>
+        <span>5 reward levels<small>Apple Watch → MacBook Pro</small></span>
+      </div>
+
+      <div class="hero-frame">
+        <!-- IMAGE SLOT: hero — 1200x900 (4:3), premium Apple product showcase on black, MacBook Pro 14" hero, ambient cyan lighting -->
+        <figure class="img-slot ratio-43">
+          <img data-slot="hero" alt="Hero visual: premium Apple product showcase with MacBook Pro 14&quot; as the centrepiece" src="">
+          <figcaption class="slot-label">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4.5 18 5-5 3.5 3.5L16.5 13l3 3.5"/></svg>
+            <span class="slot-name">Hero image</span>
+            <span class="slot-desc">Premium Apple showcase — MacBook Pro hero · 1200×900</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="float-chip chip-redeem">
+        <span class="chip-ico" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 7H4v4h16zM4 11v9h16v-9M12 7V4.5M12 7c-1.9 0-3-.7-3-1.9A1.5 1.5 0 0 1 12 4.5M12 7c1.9 0 3-.7 3-1.9A1.5 1.5 0 0 0 12 4.5"/></svg>
+        </span>
+        <span>Trade to unlock<small>Hit your tier, redeem your gadget</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MARKETS / TRUST STRIP ===================== -->
+<div class="markets-strip">
+  <div class="container markets-inner">
+    <div class="markets-list">
+      <span class="lbl">Promotion markets</span>
+      <span>Vietnam</span><span>Thailand</span><span>Malaysia</span><span>Philippines</span><span>Indonesia</span><span>South Korea</span>
+    </div>
+    <div class="reg-chip">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+      <span>Regulated broker — Trademax Global Limited · VFSC 40356</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== REWARD SHOWCASE ===================== -->
+<section class="section-pad" id="rewards" aria-labelledby="rewardsTitle">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Reward Levels</p>
+      <h2 class="h2" id="rewardsTitle">Trade Your Way To <span class="grad-text">Ultimate Rewards</span></h2>
+      <p class="section-sub">Pick a level to preview its reward. Unlock premium gadgets as you progress through each tier.</p>
+    </div>
+
+    <!-- level select -->
+    <div class="levels-wrap reveal">
+      <div class="levels" role="tablist" aria-label="Reward levels" id="levels">
+        <span class="lv-line" aria-hidden="true"><i id="lvFill" style="width:0%"></i></span>
+
+        <button class="lv" role="tab" id="lv-1" aria-controls="panel-t1" aria-selected="true">
+          <span class="lv-node" aria-hidden="true">1</span>
+          <span class="lv-tier">Tier 1</span>
+          <span class="lv-dep">USD 10K</span>
+        </button>
+        <button class="lv" role="tab" id="lv-2" aria-controls="panel-t2" aria-selected="false" tabindex="-1">
+          <span class="lv-node" aria-hidden="true">2</span>
+          <span class="lv-tier">Tier 2</span>
+          <span class="lv-dep">USD 20K</span>
+        </button>
+        <button class="lv" role="tab" id="lv-3" aria-controls="panel-t3" aria-selected="false" tabindex="-1">
+          <span class="lv-node" aria-hidden="true">3</span>
+          <span class="lv-tier">Tier 3</span>
+          <span class="lv-dep">USD 30K</span>
+        </button>
+        <button class="lv" role="tab" id="lv-4" aria-controls="panel-t4" aria-selected="false" tabindex="-1">
+          <span class="lv-node" aria-hidden="true">4</span>
+          <span class="lv-tier">Tier 4</span>
+          <span class="lv-dep">USD 40K</span>
+        </button>
+        <button class="lv lv-top" role="tab" id="lv-5" aria-controls="panel-t5" aria-selected="false" tabindex="-1">
+          <span class="lv-node" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17l-5.7 3 1.2-6.3L2.8 9.3l6.4-.8z"/></svg>
+          </span>
+          <span class="lv-tier">Tier 5</span>
+          <span class="lv-dep">USD 50K</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- stage -->
+    <div class="stage reveal" style="--d:.1s">
+      <div class="stage-frame" id="stageFrame">
+        <div class="stage-head">
+          <span class="stage-level" id="stageLevel" aria-live="polite">Level 1 of 5</span>
+          <div class="stage-arrows">
+            <button class="arrow" id="prevLv" aria-label="Previous level" disabled>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+            </button>
+            <button class="arrow" id="nextLv" aria-label="Next level">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- TIER 1 -->
+        <div class="panel active" id="panel-t1" role="tabpanel" aria-labelledby="lv-1">
+          <div class="panel-media">
+            <!-- IMAGE SLOT: tier-1-watch — 480x360 (4:3), Apple Watch 42mm (Cellular) product shot -->
+            <figure class="img-slot ratio-43">
+              <img data-slot="tier-1-watch" alt="Apple Watch 42mm (Cellular)" src="">
+              <figcaption class="slot-label">
+                <span class="slot-name">Product image</span>
+                <span class="slot-desc">Apple Watch 42mm · 480×360</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="panel-info">
+            <div class="p-tags"><span class="p-tier">Tier 1</span></div>
+            <h3 class="p-name">Apple Watch 42mm<small>Cellular</small></h3>
+            <div class="p-stats">
+              <div class="stat"><strong>USD 10,000</strong><span>Net deposit</span></div>
+              <div class="stat"><strong>100 lots</strong><span>Trading volume</span></div>
+            </div>
+            <p class="p-note">One reward per client — the tier you redeem.</p>
+          </div>
+        </div>
+
+        <!-- TIER 2 -->
+        <div class="panel" id="panel-t2" role="tabpanel" aria-labelledby="lv-2" hidden>
+          <div class="panel-media">
+            <!-- IMAGE SLOT: tier-2-ipad — 480x360 (4:3), iPad Air 11" 256GB (Wi-Fi) product shot -->
+            <figure class="img-slot ratio-43">
+              <img data-slot="tier-2-ipad" alt="iPad Air 11-inch 256GB (Wi-Fi)" src="">
+              <figcaption class="slot-label">
+                <span class="slot-name">Product image</span>
+                <span class="slot-desc">iPad Air 11&quot; · 480×360</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="panel-info">
+            <div class="p-tags"><span class="p-tier">Tier 2</span></div>
+            <h3 class="p-name">iPad Air 11&quot;<small>256GB · Wi-Fi</small></h3>
+            <div class="p-stats">
+              <div class="stat"><strong>USD 20,000</strong><span>Net deposit</span></div>
+              <div class="stat"><strong>150 lots</strong><span>Trading volume</span></div>
+            </div>
+            <p class="p-note">One reward per client — the tier you redeem.</p>
+          </div>
+        </div>
+
+        <!-- TIER 3 -->
+        <div class="panel" id="panel-t3" role="tabpanel" aria-labelledby="lv-3" hidden>
+          <div class="panel-media">
+            <!-- IMAGE SLOT: tier-3-iphone — 480x360 (4:3), iPhone 17 512GB product shot -->
+            <figure class="img-slot ratio-43">
+              <img data-slot="tier-3-iphone" alt="iPhone 17 512GB" src="">
+              <figcaption class="slot-label">
+                <span class="slot-name">Product image</span>
+                <span class="slot-desc">iPhone 17 · 480×360</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="panel-info">
+            <div class="p-tags"><span class="p-tier">Tier 3</span></div>
+            <h3 class="p-name">iPhone 17<small>512GB</small></h3>
+            <div class="p-stats">
+              <div class="stat"><strong>USD 30,000</strong><span>Net deposit</span></div>
+              <div class="stat"><strong>250 lots</strong><span>Trading volume</span></div>
+            </div>
+            <p class="p-note">One reward per client — the tier you redeem.</p>
+          </div>
+        </div>
+
+        <!-- TIER 4 -->
+        <div class="panel" id="panel-t4" role="tabpanel" aria-labelledby="lv-4" hidden>
+          <div class="panel-media">
+            <!-- IMAGE SLOT: tier-4-iphone-pro-max — 480x360 (4:3), iPhone 17 Pro Max 512GB product shot -->
+            <figure class="img-slot ratio-43">
+              <img data-slot="tier-4-iphone-pro-max" alt="iPhone 17 Pro Max 512GB" src="">
+              <figcaption class="slot-label">
+                <span class="slot-name">Product image</span>
+                <span class="slot-desc">iPhone 17 Pro Max · 480×360</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="panel-info">
+            <div class="p-tags"><span class="p-tier">Tier 4</span></div>
+            <h3 class="p-name">iPhone 17 Pro Max<small>512GB</small></h3>
+            <div class="p-stats">
+              <div class="stat"><strong>USD 40,000</strong><span>Net deposit</span></div>
+              <div class="stat"><strong>350 lots</strong><span>Trading volume</span></div>
+            </div>
+            <p class="p-note">One reward per client — the tier you redeem.</p>
+          </div>
+        </div>
+
+        <!-- TIER 5 — TOP TIER -->
+        <div class="panel" id="panel-t5" role="tabpanel" aria-labelledby="lv-5" hidden>
+          <div class="panel-media">
+            <!-- IMAGE SLOT: tier-5-macbook — 560x420 (4:3), MacBook Pro 14" M5 Pro 24GB 1TB product shot (top tier) -->
+            <figure class="img-slot ratio-43">
+              <img data-slot="tier-5-macbook" alt="MacBook Pro 14-inch M5 Pro, 24GB unified memory, 1TB storage" src="">
+              <figcaption class="slot-label">
+                <span class="slot-name">Product image</span>
+                <span class="slot-desc">MacBook Pro 14&quot; · 560×420</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="panel-info">
+            <div class="p-tags">
+              <span class="p-tier">Tier 5</span>
+              <span class="p-topbadge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17l-5.7 3 1.2-6.3L2.8 9.3l6.4-.8z"/></svg>
+                Top reward
+              </span>
+            </div>
+            <h3 class="p-name">MacBook Pro 14&quot;<small>M5 Pro · 24GB · 1TB</small></h3>
+            <div class="p-stats">
+              <div class="stat"><strong>USD 50,000</strong><span>Net deposit</span></div>
+              <div class="stat"><strong>550 lots</strong><span>Trading volume</span></div>
+            </div>
+            <p class="p-note">One reward per client — the tier you redeem.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="stage-foot">Hit a tier’s net deposit and trading volume, then redeem <strong>that tier’s gadget</strong>. One reward per client — the tier you redeem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== HOW TO PARTICIPATE ====================== -->
+<section class="section-pad" id="how" aria-labelledby="howTitle">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">How to participate</p>
+      <h2 class="h2" id="howTitle">Joining takes minutes</h2>
+      <p class="section-sub">Pick your path — deposits and trading volume only start counting after you join the promotion.</p>
+    </div>
+
+    <!-- key dates -->
+    <div class="date-chips reveal">
+      <div class="date-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v4M16 3v4"/></svg><span class="dc-txt"><span class="dc-lbl">Net deposits</span><span class="dc-val">1 Jul — 30 Sep 2026</span></span></div>
+      <div class="date-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg><span class="dc-txt"><span class="dc-lbl">Trading volume by</span><span class="dc-val">31 Oct 2026</span></span></div>
+      <div class="date-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20 8H4v3.5h16zM5 11.5v8h14v-8M12 8v11.5M12 8c-1.7 0-2.7-.6-2.7-1.7A1.35 1.35 0 0 1 12 5.7M12 8c1.7 0 2.7-.6 2.7-1.7A1.35 1.35 0 0 0 12 5.7"/></svg><span class="dc-txt"><span class="dc-lbl">Rewards</span><span class="dc-val">One — the tier you redeem</span></span></div>
+    </div>
+
+    <!-- client-type tabs -->
+    <div class="tabs-row reveal">
+      <div class="pill-tabs" role="tablist" aria-label="Client type">
+        <button class="ptab" role="tab" id="tab-new" aria-controls="panel-new" aria-selected="true">New Clients <span class="cnt">5 steps</span></button>
+        <button class="ptab" role="tab" id="tab-existing" aria-controls="panel-existing" aria-selected="false" tabindex="-1">Existing Clients <span class="cnt">3 steps</span></button>
+      </div>
+    </div>
+
+    <!-- New clients -->
+    <div class="tabpanel" id="panel-new" role="tabpanel" aria-labelledby="tab-new">
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="sc-top"><span class="sc-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="8.5" cy="7.5" r="3.5"/><path d="M18.5 8v6M21.5 11h-6"/></svg></span><span class="sc-num">STEP 01</span></div>
+          <h3>Register on the promotion page</h3>
+          <p>Open your TMGM account here so it’s linked to the offer.</p>
+        </article>
+        <article class="step-card">
+          <div class="sc-top"><span class="sc-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><span class="sc-num">STEP 02</span></div>
+          <h3>Complete KYC verification</h3>
+          <p>Verify your identity in the portal — just a few minutes.</p>
+        </article>
+        <article class="step-card">
+          <div class="sc-top"><span class="sc-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 21V4"/><path d="M5 4.5h11.5l-2 4 2 4H5"/></svg></span><span class="sc-num">STEP 03</span></div>
+          <h3>Join the promotion</h3>
+          <p>Click “Join Promotion” in the portal — counting starts here.</p>
+        </article>
+        <article class="step-card">
+          <div class="sc-top"><span class="sc-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3.5 20.5h17"/><path d="m5 15.5 4.2-4.2 3 3L18.5 8"/><path d="M18.5 12V8H14.5"/></svg></span><span class="sc-num">STEP 04</span></div>
+          <h3>Deposit and trade</h3>
+          <p>Hit your tier’s net deposit and trading volume in the window.</p>
+        </article>
+        <article class="step-card is-final">
+          <div class="sc-top"><span class="sc-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 7H4v4h16zM4 11v9h16v-9M12 7V20M12 7c-1.9 0-3-.7-3-1.9A1.5 1.5 0 0 1 12 4.5M12 7c1.9 0 3-.7 3-1.9A1.5 1.5 0 0 0 12 4.5"/></svg></span><span class="sc-num">STEP 05</span></div>
+          <h3>Redeem your reward</h3>
+          <p>Claim your tier’s gadget once the requirements are met.</p>
+        </article>
+      </div>
+      <div class="how-foot">
+        <!-- LINK: opens https://portal.tmgm-asia.com/register?language=en in a new tab -->
+        <a class="btn btn-primary btn-lg" href="https://portal.tmgm-asia.com/register?language=en" target="_blank" rel="noopener">Open Account <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <span class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg> Secure registration on TMGM’s portal</span>
+        <span class="terms">*Terms &amp; Conditions apply</span>
+      </div>
+    </div>
+
+    <!-- Existing clients -->
+    <div class="tabpanel" id="panel-existing" role="tabpanel" aria-labelledby="tab-existing" hidden>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="sc-top"><span class="sc-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 21V4"/><path d="M5 4.5h11.5l-2 4 2 4H5"/></svg></span><span class="sc-num">STEP 01</span></div>
+          <h3>Join the promotion</h3>
+          <p>Click “Join Promotion” in the portal — counting starts here.</p>
+        </article>
+        <article class="step-card">
+          <div class="sc-top"><span class="sc-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3.5 20.5h17"/><path d="m5 15.5 4.2-4.2 3 3L18.5 8"/><path d="M18.5 12V8H14.5"/></svg></span><span class="sc-num">STEP 02</span></div>
+          <h3>Deposit and trade</h3>
+          <p>Hit your tier’s net deposit and trading volume in the window.</p>
+        </article>
+        <article class="step-card is-final">
+          <div class="sc-top"><span class="sc-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 7H4v4h16zM4 11v9h16v-9M12 7V20M12 7c-1.9 0-3-.7-3-1.9A1.5 1.5 0 0 1 12 4.5M12 7c1.9 0 3-.7 3-1.9A1.5 1.5 0 0 0 12 4.5"/></svg></span><span class="sc-num">STEP 03</span></div>
+          <h3>Redeem your reward</h3>
+          <p>Claim your tier’s gadget once the requirements are met.</p>
+        </article>
+      </div>
+      <div class="how-foot">
+        <!-- Join Promotion -> TMGM CRM registration (opens in a new tab) -->
+        <a class="btn btn-primary btn-lg" href="https://portal.tmgm-asia.com/register?language=en" target="_blank" rel="noopener">Join Promotion <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <span class="terms">*Terms &amp; Conditions apply</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="section-pad" id="faq" aria-labelledby="faqTitle">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="h2" id="faqTitle">Good questions, straight answers</h2>
+      <p class="section-sub">Everything you need to know before you join the Ultimate Gadget Rewards.</p>
+    </div>
+
+    <div class="faq-list reveal">
+
+      <div class="faq-item open">
+        <h3><button class="faq-q" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">
+          Who can participate?
+          <span class="chev" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button></h3>
+        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+          <div class="faq-a-inner"><p>New and existing TMGM clients in Vietnam, Thailand, Malaysia, Philippines, Indonesia and South Korea. ASIC clients are not eligible.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+          When do deposits and trading volume start counting?
+          <span class="chev" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button></h3>
+        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+          <div class="faq-a-inner"><p>Only after successful registration and joining the promotion. Deposits made and lots traded before you join don't count toward your tier.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+          When can I redeem my reward?
+          <span class="chev" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button></h3>
+        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+          <div class="faq-a-inner"><p>Once you've made the required net deposit (by 30 September 2026) and completed the required trading volume, the redemption option appears in your portal. You have until 31 October 2026 to complete your trading volume.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+          What products count toward trading volume?
+          <span class="chev" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button></h3>
+        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+          <div class="faq-a-inner"><p>Forex and Gold (Bullion) count as 1 lot each; Indices, Crude Oil and Cryptocurrency count as 1/10 of a lot. Shares are excluded, hedging trades don't count, and trades must be held for at least 2 minutes.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+          Can I get more than one reward, or upgrade later?
+          <span class="chev" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button></h3>
+        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+          <div class="faq-a-inner"><p>You receive one reward — the tier you redeem. Once you redeem, the promotion is complete for you; if you're aiming higher, keep trading and don't redeem early.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+          How long do I have?
+          <span class="chev" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button></h3>
+        <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+          <div class="faq-a-inner"><p>Make your net deposit between 1 July and 30 September 2026, and complete your trading volume by 31 October 2026.</p></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================== CLOSING CTA ======================== -->
+<section class="section-pad" id="join" aria-labelledby="joinTitle" style="padding-top:0">
+  <div class="container">
+    <div class="join-band reveal">
+      <div class="join-inner">
+        <!-- IMAGE SLOT: gadget-lineup — 1600x600 (8:3), full reward lineup banner: Watch, iPad Air, iPhone 17, iPhone 17 Pro Max, MacBook Pro -->
+        <figure class="img-slot ratio-wide">
+          <img data-slot="gadget-lineup" alt="The full reward lineup: Apple Watch, iPad Air, iPhone 17, iPhone 17 Pro Max and MacBook Pro" src="">
+          <figcaption class="slot-label">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4.5 18 5-5 3.5 3.5L16.5 13l3 3.5"/></svg>
+            <span class="slot-name">Lineup image</span>
+            <span class="slot-desc">Full reward lineup banner · 1600×600</span>
+          </figcaption>
+        </figure>
+
+        <h2 id="joinTitle">Ready to Trade The World?</h2>
+        <p class="lead">Join the Q3 2026 Ultimate Gadget Rewards. Hit your tier between 1 July and 30 September 2026 — then take home your premium Apple gadget.</p>
+        <!-- Join Promotion -> TMGM CRM registration (opens in a new tab) -->
+        <a class="btn btn-primary btn-lg" href="https://portal.tmgm-asia.com/register?language=en" target="_blank" rel="noopener">Join Promotion</a>
+        <p class="join-meta">*Terms &amp; Conditions apply · Net deposits 1 July – 30 September 2026 · Trading volume by 31 October 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ========================== FOOTER ========================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="TMGM — back to top">
+          <img class="logo-img" src="https://raw.githubusercontent.com/tmgm5258/raya_giveaway_promotion_malaysia_new_clients_lucky_draw/f22fd4df21954ebed6c4b1ebfceb4e539f79e616/download%20(1).png" alt="TMGM — Trade The World" width="2000" height="510">
+        </a>
+        <p>Premium multi-asset trading — and a Q3 reward ladder worth climbing.</p>
+        <div class="footer-contact">
+          <a href="mailto:support@tmgm.com">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+            support@tmgm.com
+          </a>
+          <a href="https://www.tmgm.com" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21M12 3c-2.6 2.6-3.9 5.7-3.9 9s1.3 6.4 3.9 9"/></svg>
+            www.tmgm.com
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Promotion">
+        <h3 class="foot-h">Promotion</h3>
+        <ul class="foot-links">
+          <li><a href="#rewards">Reward levels</a></li>
+          <li><a href="#how">How to participate</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#join">Join Promotion</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Legal">
+        <h3 class="foot-h">Legal</h3>
+        <!-- LINKS: point these at the live TMGM legal documents -->
+        <ul class="foot-links">
+          <li><a href="#">Client Agreement</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Risk Warning Notice</a></li>
+          <li><a href="#">Complaint Handling Policy</a></li>
+          <li><a href="#">Hedging Counterparty Policy</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h3 class="foot-h">Follow TMGM</h3>
+        <!-- LINKS: point these at the official TMGM social profiles -->
+        <div class="socials">
+          <a href="#" aria-label="TMGM on Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.6c0-.9.3-1.6 1.7-1.6h1.4V4.2c-.3 0-1.2-.2-2.3-.2-2.4 0-4 1.4-4 4.1v2.4H7.5v3h2.8V21z"/></svg></a>
+          <a href="#" aria-label="TMGM on Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="TMGM on LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.4 8.6H3.3V21h3.1zM4.8 3.5a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7zM13 14.4c0-1.4.6-2.6 2.2-2.6 1.5 0 2 1.2 2 2.7V21h3.1v-7c0-3.1-1.6-5-4.2-5-2 0-3 1.1-3.4 1.9h-.1V8.6H9.9V21H13z"/></svg></a>
+          <a href="#" aria-label="TMGM on YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 8.2a3 3 0 0 0-2.1-2.1C17.2 5.6 12 5.6 12 5.6s-5.2 0-6.9.5A3 3 0 0 0 3 8.2 31 31 0 0 0 2.7 12 31 31 0 0 0 3 15.8a3 3 0 0 0 2.1 2.1c1.7.5 6.9.5 6.9.5s5.2 0 6.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 21.3 12 31 31 0 0 0 21 8.2z"/><path d="m10 9.4 4.6 2.6L10 14.6z" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="TMGM on X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.5 4.7H5.7z"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="legal">
+      <h3>Risk Warning</h3>
+      <p>Trading Contracts for Difference (CFDs) and Margin Foreign Exchange carries a high level of risk and may not be suitable for all investors. You do not own, or have any rights to, the underlying assets, and you could lose more than your initial deposit. Any information on this page is general in nature only and does not take into account your objectives, financial situation or needs. Before acting on it, consider its appropriateness for your circumstances, read the relevant legal documents and seek independent financial advice if necessary. Past performance is not an indication of future performance.</p>
+
+      <h3>Regulation</h3>
+      <p>This promotion is offered by Trademax Global Limited, regulated by the Vanuatu Financial Services Commission (VFSC), Registration No. 40356. TMGM is the trading name of the Trademax group of companies; other Trademax entities are authorised and regulated in their respective jurisdictions. This promotion is not available to clients of ASIC-regulated entities. Promotion Terms &amp; Conditions apply.</p>
+
+      <p class="copyright">© 2026 Trademax Global Limited. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- sticky header condense ---------- */
+  var header = document.getElementById("siteHeader");
+  function onScroll() { header.classList.toggle("scrolled", window.scrollY > 12); }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- scroll reveal ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if (reduced || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- language selector ---------- */
+  var lang = document.getElementById("lang");
+  var langBtn = document.getElementById("langBtn");
+  var langLabel = document.getElementById("langLabel");
+  var langOptions = Array.prototype.slice.call(lang.querySelectorAll("[role='option']"));
+
+  function setLangOpen(open) {
+    lang.classList.toggle("open", open);
+    langBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  langBtn.addEventListener("click", function () {
+    setLangOpen(!lang.classList.contains("open"));
+  });
+  langOptions.forEach(function (opt) {
+    opt.addEventListener("click", function () {
+      langOptions.forEach(function (o) { o.setAttribute("aria-selected", "false"); });
+      opt.setAttribute("aria-selected", "true");
+      langLabel.textContent = opt.getAttribute("data-code");
+      setLangOpen(false);
+      langBtn.focus();
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!lang.contains(e.target)) setLangOpen(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lang.classList.contains("open")) {
+      setLangOpen(false);
+      langBtn.focus();
+    }
+  });
+
+  /* ---------- generic tablist (roving tabindex + arrow keys) ----------
+     Used by the New/Existing pill tabs. Panels toggle via aria-controls. */
+  function initTabs(tabEls, onSelect) {
+    function select(i, focus) {
+      tabEls.forEach(function (t, j) {
+        var on = j === i;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tabEls[i].focus();
+      if (onSelect) onSelect(i);
+    }
+    tabEls.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { select(i, false); });
+      tab.addEventListener("keydown", function (e) {
+        var n = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") n = (i + 1) % tabEls.length;
+        if (e.key === "ArrowLeft"  || e.key === "ArrowUp")   n = (i - 1 + tabEls.length) % tabEls.length;
+        if (e.key === "Home") n = 0;
+        if (e.key === "End")  n = tabEls.length - 1;
+        if (n !== null) { e.preventDefault(); select(n, true); }
+      });
+    });
+    return select;
+  }
+
+  /* New / Existing clients */
+  var ptabs = Array.prototype.slice.call(document.querySelectorAll(".ptab"));
+  initTabs(ptabs);
+
+  /* ---------- reward showcase: level select ---------- */
+  var lvs = Array.prototype.slice.call(document.querySelectorAll("#levels .lv"));
+  var lvFill = document.getElementById("lvFill");
+  var stageFrame = document.getElementById("stageFrame");
+  var stageLevel = document.getElementById("stageLevel");
+  var prevBtn = document.getElementById("prevLv");
+  var nextBtn = document.getElementById("nextLv");
+  var current = 0;
+
+  var selectLevel = initTabs(lvs, function (i) {
+    current = i;
+    /* light the track up to the active node (node centres sit at 0/25/50/75/100% of the line) */
+    lvFill.style.width = (i * 25) + "%";
+    stageLevel.textContent = "Level " + (i + 1) + " of 5";
+    stageFrame.classList.toggle("is-top", i === lvs.length - 1);
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === lvs.length - 1;
+    /* swap visible panel */
+    lvs.forEach(function (t, j) {
+      var panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) panel.classList.toggle("active", j === i);
+    });
+  });
+
+  prevBtn.addEventListener("click", function () { if (current > 0) selectLevel(current - 1, false); });
+  nextBtn.addEventListener("click", function () { if (current < lvs.length - 1) selectLevel(current + 1, false); });
+
+  /* swipe between levels on touch */
+  var swipeX = null;
+  stageFrame.addEventListener("pointerdown", function (e) {
+    if (e.pointerType === "touch") swipeX = e.clientX;
+  });
+  stageFrame.addEventListener("pointerup", function (e) {
+    if (swipeX === null) return;
+    var dx = e.clientX - swipeX;
+    swipeX = null;
+    if (Math.abs(dx) < 48) return;
+    if (dx < 0 && current < lvs.length - 1) selectLevel(current + 1, false);
+    if (dx > 0 && current > 0) selectLevel(current - 1, false);
+  });
+  stageFrame.addEventListener("pointercancel", function () { swipeX = null; });
+
+  selectLevel(0, false);
+
+  /* ---------- FAQ accordion: one open at a time ---------- */
+  var items = Array.prototype.slice.call(document.querySelectorAll(".faq-item"));
+  items.forEach(function (item) {
+    var btn = item.querySelector(".faq-q");
+    btn.addEventListener("click", function () {
+      var wasOpen = item.classList.contains("open");
+      items.forEach(function (i) {
+        i.classList.remove("open");
+        i.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      });
+      if (!wasOpen) {
+        item.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* ---------- image slots: hide placeholder label once a real src loads ---------- */
+  Array.prototype.slice.call(document.querySelectorAll(".img-slot img")).forEach(function (img) {
+    function mark() { img.closest(".img-slot").classList.add("has-img"); }
+    var src = img.getAttribute("src");
+    if (src) {
+      if (img.complete && img.naturalWidth > 0) { mark(); }
+      else { img.addEventListener("load", mark); }
+    }
+  });
+
+  /* ---------- placeholder links (portal URL pending) ---------- */
+  Array.prototype.slice.call(document.querySelectorAll("a[href='#']")).forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); });
+  });
+})();
+</script>
+</body>
+</html>
